@@ -19,13 +19,28 @@ No templates, no config files. The agent reads your PRD, looks at your Fibery wo
 
 ## Install
 
-```bash
-# skills.sh
-npx skills add yarivzur/fibery-sync-skill
+### Claude Code
 
-# Claude Code (manual)
-# Copy fibery-sync/ into your project's .claude/skills/ directory
+```bash
+# Option 1: Clone into your project's skills directory
+git clone https://github.com/yarivzur/fibery-sync-skill.git /tmp/fibery-sync-skill
+cp -r /tmp/fibery-sync-skill/fibery-sync .claude/skills/fibery-sync
+
+# Option 2: Clone into your global skills directory (available in all projects)
+git clone https://github.com/yarivzur/fibery-sync-skill.git /tmp/fibery-sync-skill
+cp -r /tmp/fibery-sync-skill/fibery-sync ~/.claude/skills/fibery-sync
 ```
+
+### skills.sh (Agent Skills ecosystem)
+
+```bash
+npx skills add yarivzur/fibery-sync-skill
+```
+
+> **Note:** The `npx skills add` command installs to `~/.agents/skills/`, which is the [Agent Skills standard](https://agentskills.io) path used by 40+ agents. Claude Code specifically looks in `.claude/skills/` (project-level or `~/.claude/skills/` globally). If you install via `npx skills add`, copy the skill to where Claude Code expects it:
+> ```bash
+> cp -r ~/.agents/skills/fibery-sync ~/.claude/skills/fibery-sync
+> ```
 
 ## Usage
 
